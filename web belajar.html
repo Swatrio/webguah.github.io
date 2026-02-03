@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TKJ Network Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-dark: #0a0f1a;
+      --surface: #111827;
+      --text-primary: #e2e8f0;
+      --accent-primary: #06b6d4;
+      --accent-secondary: #8b5cf6;
+    }
+    
+    .font-orbitron { font-family: 'Orbitron', monospace; }
+    .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+    
+    .cyber-grid {
+      background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.1);
+    }
+    
+    .glow-purple {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(135deg, #111827, #1f2937);
+    }
+    
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .typing-animation {
+      overflow: hidden;
+      border-right: 3px solid #06b6d4;
+      white-space: nowrap;
+      animation: typing 3s steps(40) infinite, blink 0.75s step-end infinite;
+    }
+    
+    @keyframes typing {
+      0%, 100% { width: 0; }
+      50%, 90% { width: 100%; }
+    }
+    
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: translateX(0);
+    }
+    
+    .progress-bar {
+      transition: width 0.8s ease-out;
+    }
+    
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #06b6d4 #111827;
+    }
+    
+    .scroll-container::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .scroll-container::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #06b6d4, #8b5cf6);
+      border-radius: 3px;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #06b6d4;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: particle-float 15s infinite linear;
+    }
+    
+    @keyframes particle-float {
+      0% { transform: translateY(100%) translateX(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100%) translateX(100px); opacity: 0; }
+    }
+    
+    .network-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw-line 3s ease forwards;
+    }
+    
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+    
+    .shimmer {
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-rajdhani" style="background-color: var(--bg-dark); color: var(--text-primary);">
+  <div id="app" class="h-full overflow-auto scroll-container"><!-- Floating Particles Background -->
+   <div id="particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-cyan-500/20" style="background: rgba(10, 15, 26, 0.9);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo -->
+      <div class="flex items-center gap-3">
+       <div class="relative">
+        <svg class="w-10 h-10 md:w-12 md:h-12" viewbox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#logo-gradient)" stroke-width="2" fill="none" /> <circle cx="24" cy="24" r="6" fill="#06b6d4" /> <circle cx="24" cy="8" r="3" fill="#8b5cf6" /> <circle cx="38" cy="30" r="3" fill="#8b5cf6" /> <circle cx="10" cy="30" r="3" fill="#8b5cf6" /> <line x1="24" y1="18" x2="24" y2="11" stroke="#06b6d4" stroke-width="2" /> <line x1="29" y1="27" x2="35" y2="29" stroke="#06b6d4" stroke-width="2" /> <line x1="19" y1="27" x2="13" y2="29" stroke="#06b6d4" stroke-width="2" /> <defs>
+          <lineargradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" stop-color="#06b6d4" />
+           <stop offset="100%" stop-color="#8b5cf6" />
+          </lineargradient>
+         </defs>
+        </svg>
+        <div class="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full pulse-dot"></div>
+       </div>
+       <div class="hidden sm:block">
+        <h1 id="site-title" class="font-orbitron text-lg md:text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">TKJ Network Academy</h1>
+        <p class="text-xs text-cyan-400/60">Teknik Komputer &amp; Jaringan</p>
+       </div>
+      </div><!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-1"><button onclick="navigateTo('home')" class="nav-link active px-4 py-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors" data-page="home"> Beranda </button> <button onclick="navigateTo('kabel')" class="nav-link px-4 py-2 text-sm font-medium text-gray-400 hover:text-cyan-300 transition-colors" data-page="kabel"> Jaringan Kabel </button> <button onclick="navigateTo('nirkabel')" class="nav-link px-4 py-2 text-sm font-medium text-gray-400 hover:text-cyan-300 transition-colors" data-page="nirkabel"> Jaringan Nirkabel </button> <button onclick="navigateTo('praktikum')" class="nav-link px-4 py-2 text-sm font-medium text-gray-400 hover:text-cyan-300 transition-colors" data-page="praktikum"> Praktikum </button>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 transition-colors">
+       <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg>
+       <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <div class="flex flex-col gap-2"><button onclick="navigateTo('home')" class="text-left px-4 py-3 rounded-lg text-cyan-400 bg-cyan-500/10 font-medium" data-page="home"> 🏠 Beranda </button> <button onclick="navigateTo('kabel')" class="text-left px-4 py-3 rounded-lg text-gray-400 hover:bg-gray-800 font-medium" data-page="kabel"> 🔌 Jaringan Kabel </button> <button onclick="navigateTo('nirkabel')" class="text-left px-4 py-3 rounded-lg text-gray-400 hover:bg-gray-800 font-medium" data-page="nirkabel"> 📡 Jaringan Nirkabel </button> <button onclick="navigateTo('praktikum')" class="text-left px-4 py-3 rounded-lg text-gray-400 hover:bg-gray-800 font-medium" data-page="praktikum"> 🔧 Praktikum </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Page Container -->
+   <main id="page-container" class="pt-16 md:pt-20 min-h-full"><!-- HOME PAGE -->
+    <div id="page-home" class="page-content cyber-grid min-h-full"><!-- Hero Section -->
+     <section class="relative py-16 md:py-24 lg:py-32 px-4">
+      <div class="max-w-7xl mx-auto">
+       <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> <span class="text-sm text-cyan-400">Platform Pembelajaran Aktif</span>
+         </div>
+         <h1 class="font-orbitron text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"><span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent"> Kuasai Teknologi </span> <br><span class="text-white">Jaringan Komputer</span></h1>
+         <p id="hero-tagline" class="text-lg md:text-xl text-gray-400 max-w-xl">Pelajari jaringan kabel dan nirkabel dengan materi lengkap, tutorial interaktif, dan praktikum virtual untuk siswa TKJ.</p>
+         <div class="flex flex-wrap gap-4"><button onclick="navigateTo('kabel')" class="group px-6 py-3 rounded-xl font-semibold text-black bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 transition-all duration-300 glow-cyan"> Mulai Belajar <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span> </button> <button onclick="navigateTo('praktikum')" class="px-6 py-3 rounded-xl font-semibold border-2 border-purple-500/50 text-purple-400 hover:bg-purple-500/10 transition-all duration-300"> Lihat Praktikum </button>
+         </div><!-- Stats -->
+         <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800">
+          <div>
+           <p class="font-orbitron text-2xl md:text-3xl font-bold text-cyan-400">20+</p>
+           <p class="text-sm text-gray-500">Materi Lengkap</p>
+          </div>
+          <div>
+           <p class="font-orbitron text-2xl md:text-3xl font-bold text-purple-400">15+</p>
+           <p class="text-sm text-gray-500">Video Tutorial</p>
+          </div>
+          <div>
+           <p class="font-orbitron text-2xl md:text-3xl font-bold text-green-400">10+</p>
+           <p class="text-sm text-gray-500">Lab Virtual</p>
+          </div>
+         </div>
+        </div><!-- Hero Illustration -->
+        <div class="relative hidden lg:block">
+         <div class="float-animation">
+          <svg class="w-full max-w-lg mx-auto" viewbox="0 0 400 400" fill="none"><!-- Central Server --> <rect x="160" y="160" width="80" height="80" rx="8" fill="#1f2937" stroke="#06b6d4" stroke-width="2" /> <rect x="170" y="175" width="60" height="8" rx="2" fill="#06b6d4" opacity="0.5" /> <rect x="170" y="190" width="60" height="8" rx="2" fill="#06b6d4" opacity="0.5" /> <rect x="170" y="205" width="60" height="8" rx="2" fill="#06b6d4" opacity="0.5" /> <circle cx="225" cy="225" r="4" fill="#10b981" /> <!-- Connected Devices --> <rect x="40" y="60" width="60" height="45" rx="4" fill="#1f2937" stroke="#8b5cf6" stroke-width="2" /> <rect x="45" y="65" width="50" height="30" rx="2" fill="#111827" /> <rect x="55" y="105" width="30" height="5" rx="1" fill="#374151" /> <rect x="300" y="60" width="60" height="45" rx="4" fill="#1f2937" stroke="#8b5cf6" stroke-width="2" /> <rect x="305" y="65" width="50" height="30" rx="2" fill="#111827" /> <rect x="315" y="105" width="30" height="5" rx="1" fill="#374151" /> <rect x="40" y="295" width="60" height="45" rx="4" fill="#1f2937" stroke="#8b5cf6" stroke-width="2" /> <rect x="45" y="300" width="50" height="30" rx="2" fill="#111827" /> <rect x="300" y="295" width="60" height="45" rx="4" fill="#1f2937" stroke="#8b5cf6" stroke-width="2" /> <rect x="305" y="300" width="50" height="30" rx="2" fill="#111827" /> <!-- Connection Lines --> <line x1="100" y1="82" x2="160" y2="180" stroke="#06b6d4" stroke-width="2" class="network-line" stroke-dasharray="5,5" /> <line x1="300" y1="82" x2="240" y2="180" stroke="#06b6d4" stroke-width="2" class="network-line" stroke-dasharray="5,5" /> <line x1="100" y1="318" x2="160" y2="220" stroke="#06b6d4" stroke-width="2" class="network-line" stroke-dasharray="5,5" /> <line x1="300" y1="318" x2="240" y2="220" stroke="#06b6d4" stroke-width="2" class="network-line" stroke-dasharray="5,5" /> <!-- WiFi Waves --> <path d="M200 120 Q180 100 160 120" stroke="#8b5cf6" stroke-width="2" fill="none" opacity="0.6" /> <path d="M200 110 Q170 80 140 110" stroke="#8b5cf6" stroke-width="2" fill="none" opacity="0.4" /> <path d="M200 100 Q160 60 120 100" stroke="#8b5cf6" stroke-width="2" fill="none" opacity="0.2" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Features Section -->
+     <section class="py-16 px-4" style="background: linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.8));">
+      <div class="max-w-7xl mx-auto">
+       <div class="text-center mb-12">
+        <h2 class="font-orbitron text-3xl md:text-4xl font-bold mb-4"><span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"> Fitur Pembelajaran </span></h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Pembelajaran komprehensif dengan berbagai metode untuk memaksimalkan pemahaman</p>
+       </div>
+       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Feature 1 -->
+        <div class="gradient-border rounded-2xl p-6 card-hover">
+         <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+         </div>
+         <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Materi Terstruktur</h3>
+         <p class="text-sm text-gray-400">Modul pembelajaran disusun dari dasar hingga mahir</p>
+        </div><!-- Feature 2 -->
+        <div class="gradient-border rounded-2xl p-6 card-hover">
+         <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+         </div>
+         <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Video Tutorial</h3>
+         <p class="text-sm text-gray-400">Penjelasan visual untuk konsep yang kompleks</p>
+        </div><!-- Feature 3 -->
+        <div class="gradient-border rounded-2xl p-6 card-hover">
+         <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+         </div>
+         <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Lab Virtual</h3>
+         <p class="text-sm text-gray-400">Praktik langsung dengan simulasi interaktif</p>
+        </div><!-- Feature 4 -->
+        <div class="gradient-border rounded-2xl p-6 card-hover">
+         <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+         </div>
+         <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Sertifikasi</h3>
+         <p class="text-sm text-gray-400">Dapatkan sertifikat setelah menyelesaikan modul</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Quick Links Section -->
+     <section class="py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+       <div class="text-center mb-12">
+        <h2 class="font-orbitron text-3xl md:text-4xl font-bold mb-4 text-white">Pilih Materi Pembelajaran</h2>
+        <p class="text-gray-400">Mulai perjalanan belajarmu dari salah satu kategori berikut</p>
+       </div>
+       <div class="grid md:grid-cols-2 gap-8"><!-- Wired Network Card --> <button onclick="navigateTo('kabel')" class="group text-left gradient-border rounded-3xl p-8 card-hover">
+         <div class="flex items-start gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+           <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+           </svg>
+          </div>
+          <div class="flex-1">
+           <h3 class="font-orbitron text-2xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Jaringan Kabel</h3>
+           <p class="text-gray-400 mb-4">Pelajari teknologi jaringan menggunakan media kabel seperti UTP, Fiber Optic, dan Coaxial</p>
+           <div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1 text-cyan-400">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg> 12 Modul </span> <span class="flex items-center gap-1 text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 8 Jam </span>
+           </div>
+          </div>
+          <div class="text-cyan-400 group-hover:translate-x-2 transition-transform">
+           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+           </svg>
+          </div>
+         </div></button> <!-- Wireless Network Card --> <button onclick="navigateTo('nirkabel')" class="group text-left gradient-border rounded-3xl p-8 card-hover">
+         <div class="flex items-start gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+           <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+           </svg>
+          </div>
+          <div class="flex-1">
+           <h3 class="font-orbitron text-2xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Jaringan Nirkabel</h3>
+           <p class="text-gray-400 mb-4">Eksplorasi teknologi wireless seperti WiFi, Bluetooth, dan teknologi seluler modern</p>
+           <div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1 text-purple-400">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg> 10 Modul </span> <span class="flex items-center gap-1 text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 6 Jam </span>
+           </div>
+          </div>
+          <div class="text-purple-400 group-hover:translate-x-2 transition-transform">
+           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+           </svg>
+          </div>
+         </div></button>
+       </div>
+      </div>
+     </section>
+    </div><!-- JARINGAN KABEL PAGE -->
+    <div id="page-kabel" class="page-content hidden cyber-grid min-h-full">
+     <section class="py-12 px-4">
+      <div class="max-w-7xl mx-auto"><!-- Page Header -->
+       <div class="mb-12"><button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 mb-6 transition-colors">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Kembali ke Beranda </button>
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+          </svg>
+         </div>
+         <div>
+          <h1 class="font-orbitron text-3xl md:text-4xl font-bold text-white">Jaringan Kabel</h1>
+          <p class="text-gray-400">Wired Network Technology</p>
+         </div>
+        </div><!-- Progress Bar -->
+        <div class="max-w-md">
+         <div class="flex justify-between text-sm mb-2"><span class="text-gray-400">Progress Pembelajaran</span> <span class="text-cyan-400 font-semibold">0%</span>
+         </div>
+         <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+          <div class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-full" style="width: 0%"></div>
+         </div>
+        </div>
+       </div><!-- Materials Grid -->
+       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Material 1 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-cyan-600/20 to-blue-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-cyan-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="10" y="20" width="80" height="60" rx="4" stroke="currentColor" stroke-width="3" fill="none" /> <line x1="10" y1="35" x2="90" y2="35" stroke="currentColor" stroke-width="2" /> <circle cx="20" cy="27" r="3" fill="currentColor" /> <circle cx="30" cy="27" r="3" fill="currentColor" /> <rect x="20" y="45" width="25" height="25" rx="2" stroke="currentColor" stroke-width="2" fill="none" /> <rect x="55" y="45" width="25" height="25" rx="2" stroke="currentColor" stroke-width="2" fill="none" /> <line x1="45" y1="57" x2="55" y2="57" stroke="currentColor" stroke-width="2" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-400 rounded">Dasar</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">30 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Pengantar Jaringan Kabel</h3>
+          <p class="text-sm text-gray-400 mb-4">Memahami konsep dasar jaringan kabel, sejarah perkembangan, dan peran penting dalam infrastruktur TI modern.</p><a href="https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-computer-networking.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 2 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-blue-600/20 to-indigo-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-blue-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><path d="M20 50 L80 50" stroke="currentColor" stroke-width="8" stroke-linecap="round" /> <path d="M20 50 L80 50" stroke="#1e40af" stroke-width="4" stroke-linecap="round" /> <circle cx="20" cy="50" r="8" stroke="currentColor" stroke-width="3" fill="#0a0f1a" /> <circle cx="80" cy="50" r="8" stroke="currentColor" stroke-width="3" fill="#0a0f1a" /> <path d="M15 30 L25 30 L25 35 L15 35 Z" fill="currentColor" /> <path d="M75 30 L85 30 L85 35 L75 35 Z" fill="currentColor" /> <text x="50" y="80" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">
+            UTP CAT6
+           </text>
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-blue-500/20 text-blue-400 rounded">Menengah</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">45 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Kabel UTP &amp; Ethernet</h3>
+          <p class="text-sm text-gray-400 mb-4">Pelajari jenis-jenis kabel UTP (Cat5e, Cat6, Cat7), standar pemasangan, dan teknik crimping yang benar.</p><a href="https://www.techtarget.com/searchnetworking/definition/Ethernet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 3 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-emerald-600/20 to-teal-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-emerald-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="35" ry="8" stroke="currentColor" stroke-width="2" fill="none" /> <ellipse cx="50" cy="50" rx="25" ry="5" stroke="currentColor" stroke-width="2" fill="#10b981" opacity="0.3" /> <line x1="50" y1="20" x2="50" y2="80" stroke="currentColor" stroke-width="3" /> <circle cx="50" cy="20" r="5" fill="currentColor" /> <circle cx="50" cy="80" r="5" fill="currentColor" /> <path d="M30 35 Q50 25 70 35" stroke="currentColor" stroke-width="2" fill="none" opacity="0.5" /> <path d="M30 65 Q50 75 70 65" stroke="currentColor" stroke-width="2" fill="none" opacity="0.5" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-400 rounded">Lanjutan</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">60 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Fiber Optic Technology</h3>
+          <p class="text-sm text-gray-400 mb-4">Teknologi fiber optic: single-mode, multi-mode, proses splicing, dan aplikasi dalam jaringan backbone.</p><a href="https://www.thefoa.org/tech/fo-or-cu.htm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 4 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-orange-600/20 to-red-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-orange-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="35" y="20" width="30" height="60" rx="3" stroke="currentColor" stroke-width="3" fill="none" /> <rect x="40" y="30" width="20" height="5" rx="1" fill="currentColor" opacity="0.5" /> <rect x="40" y="40" width="20" height="5" rx="1" fill="currentColor" opacity="0.5" /> <rect x="40" y="50" width="20" height="5" rx="1" fill="currentColor" opacity="0.5" /> <rect x="40" y="60" width="20" height="5" rx="1" fill="currentColor" opacity="0.5" /> <circle cx="45" cy="25" r="2" fill="#10b981" /> <circle cx="55" cy="25" r="2" fill="#10b981" /> <line x1="20" y1="35" x2="35" y2="35" stroke="currentColor" stroke-width="2" /> <line x1="65" y1="35" x2="80" y2="35" stroke="currentColor" stroke-width="2" /> <line x1="20" y1="55" x2="35" y2="55" stroke="currentColor" stroke-width="2" /> <line x1="65" y1="55" x2="80" y2="55" stroke="currentColor" stroke-width="2" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-orange-500/20 text-orange-400 rounded">Menengah</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">40 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Switch &amp; Hub</h3>
+          <p class="text-sm text-gray-400 mb-4">Perbedaan switch dan hub, cara kerja MAC address table, dan konfigurasi managed switch.</p><a href="https://www.cisco.com/c/en/us/products/switches/what-is-a-lan-switch.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 5 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-pink-600/20 to-rose-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-pink-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="25" y="35" width="50" height="30" rx="4" stroke="currentColor" stroke-width="3" fill="none" /> <circle cx="35" cy="50" r="3" fill="#10b981" /> <circle cx="45" cy="50" r="3" fill="#10b981" /> <circle cx="55" cy="50" r="3" fill="#f59e0b" /> <circle cx="65" cy="50" r="3" fill="#10b981" /> <line x1="50" y1="20" x2="50" y2="35" stroke="currentColor" stroke-width="2" /> <line x1="50" y1="65" x2="50" y2="80" stroke="currentColor" stroke-width="2" /> <line x1="20" y1="50" x2="25" y2="50" stroke="currentColor" stroke-width="2" /> <line x1="75" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="2" /> <path d="M45 20 L50 15 L55 20" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M45 80 L50 85 L55 80" stroke="currentColor" stroke-width="2" fill="none" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-pink-500/20 text-pink-400 rounded">Lanjutan</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">50 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Router &amp; Routing</h3>
+          <p class="text-sm text-gray-400 mb-4">Konsep routing, static vs dynamic routing, protokol RIP, OSPF, dan konfigurasi dasar router.</p><a href="https://www.cisco.com/c/en/us/products/routers/what-is-a-router.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-pink-400 hover:text-pink-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 6 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-violet-600/20 to-purple-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-violet-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="20" y="25" width="25" height="50" rx="3" stroke="currentColor" stroke-width="2" fill="none" /> <rect x="55" y="25" width="25" height="50" rx="3" stroke="currentColor" stroke-width="2" fill="none" /> <line x1="45" y1="40" x2="55" y2="40" stroke="currentColor" stroke-width="2" /> <line x1="45" y1="50" x2="55" y2="50" stroke="currentColor" stroke-width="2" /> <line x1="45" y1="60" x2="55" y2="60" stroke="currentColor" stroke-width="2" /> <text x="32" y="55" text-anchor="middle" fill="currentColor" font-size="8" font-family="monospace">
+            V1
+           </text> <text x="68" y="55" text-anchor="middle" fill="currentColor" font-size="8" font-family="monospace">
+            V2
+           </text> <circle cx="32" cy="30" r="2" fill="#8b5cf6" /> <circle cx="68" cy="30" r="2" fill="#8b5cf6" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-violet-500/20 text-violet-400 rounded">Expert</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">55 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">VLAN &amp; Trunking</h3>
+          <p class="text-sm text-gray-400 mb-4">Virtual LAN, segmentasi jaringan, Inter-VLAN routing, dan konfigurasi trunk port.</p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/12-2/25ew/configuration/guide/conf/vlans.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- JARINGAN NIRKABEL PAGE -->
+    <div id="page-nirkabel" class="page-content hidden cyber-grid min-h-full">
+     <section class="py-12 px-4">
+      <div class="max-w-7xl mx-auto"><!-- Page Header -->
+       <div class="mb-12"><button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 mb-6 transition-colors">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Kembali ke Beranda </button>
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+          </svg>
+         </div>
+         <div>
+          <h1 class="font-orbitron text-3xl md:text-4xl font-bold text-white">Jaringan Nirkabel</h1>
+          <p class="text-gray-400">Wireless Network Technology</p>
+         </div>
+        </div><!-- Progress Bar -->
+        <div class="max-w-md">
+         <div class="flex justify-between text-sm mb-2"><span class="text-gray-400">Progress Pembelajaran</span> <span class="text-purple-400 font-semibold">0%</span>
+         </div>
+         <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+          <div class="progress-bar h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full" style="width: 0%"></div>
+         </div>
+        </div>
+       </div><!-- Materials Grid -->
+       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Material 1 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-purple-600/20 to-pink-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-purple-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="70" r="8" fill="currentColor" /> <path d="M35 55 Q50 45 65 55" stroke="currentColor" stroke-width="3" fill="none" /> <path d="M25 42 Q50 28 75 42" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7" /> <path d="M15 30 Q50 12 85 30" stroke="currentColor" stroke-width="3" fill="none" opacity="0.4" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-purple-500/20 text-purple-400 rounded">Dasar</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">35 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Dasar-dasar WiFi</h3>
+          <p class="text-sm text-gray-400 mb-4">Memahami teknologi WiFi, standar 802.11 (a/b/g/n/ac/ax), frekuensi 2.4GHz vs 5GHz.</p><a href="https://www.intel.com/content/www/us/en/products/docs/wireless/wi-fi-6.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 2 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-blue-600/20 to-cyan-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-blue-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="30" y="30" width="40" height="25" rx="3" stroke="currentColor" stroke-width="3" fill="none" /> <rect x="35" y="35" width="30" height="15" rx="2" fill="currentColor" opacity="0.2" /> <line x1="50" y1="55" x2="50" y2="65" stroke="currentColor" stroke-width="3" /> <rect x="40" y="65" width="20" height="8" rx="2" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="25" cy="25" r="3" fill="currentColor" /> <circle cx="75" cy="25" r="3" fill="currentColor" /> <path d="M25 25 Q50 10 75 25" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="3,3" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-blue-500/20 text-blue-400 rounded">Menengah</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">45 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Access Point &amp; Controller</h3>
+          <p class="text-sm text-gray-400 mb-4">Konfigurasi Access Point, Wireless Controller, dan manajemen jaringan WiFi enterprise.</p><a href="https://www.cisco.com/c/en/us/products/wireless/access-points/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 3 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-red-600/20 to-orange-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-red-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="25" y="30" width="50" height="40" rx="5" stroke="currentColor" stroke-width="3" fill="none" /> <circle cx="50" cy="50" r="12" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M50 38 L50 42" stroke="currentColor" stroke-width="2" /> <path d="M50 58 L50 62" stroke="currentColor" stroke-width="2" /> <path d="M38 50 L42 50" stroke="currentColor" stroke-width="2" /> <path d="M58 50 L62 50" stroke="currentColor" stroke-width="2" /> <circle cx="50" cy="50" r="4" fill="currentColor" /> <path d="M20 75 L80 75" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-red-500/20 text-red-400 rounded">Penting</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">50 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Keamanan Wireless</h3>
+          <p class="text-sm text-gray-400 mb-4">WPA2, WPA3, enkripsi, RADIUS authentication, dan best practices keamanan WiFi.</p><a href="https://www.wi-fi.org/discover-wi-fi/security" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 4 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-indigo-600/20 to-violet-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-indigo-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="4,4" /> <circle cx="50" cy="50" r="25" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="50" cy="50" r="15" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="50" cy="50" r="5" fill="currentColor" /> <rect x="70" y="45" width="15" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none" /> <line x1="65" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="2" />
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-indigo-500/20 text-indigo-400 rounded">Menengah</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">40 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Bluetooth &amp; NFC</h3>
+          <p class="text-sm text-gray-400 mb-4">Teknologi Bluetooth Low Energy, NFC untuk IoT, dan implementasi dalam berbagai perangkat.</p><a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 5 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-teal-600/20 to-emerald-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-teal-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><rect x="35" y="20" width="30" height="60" rx="4" stroke="currentColor" stroke-width="3" fill="none" /> <rect x="40" y="25" width="20" height="40" rx="2" fill="currentColor" opacity="0.2" /> <circle cx="50" cy="72" r="4" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M15 35 Q5 50 15 65" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M20 40 Q12 50 20 60" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M85 35 Q95 50 85 65" stroke="currentColor" stroke-width="2" fill="none" /> <path d="M80 40 Q88 50 80 60" stroke="currentColor" stroke-width="2" fill="none" /> <text x="50" y="48" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">
+            5G
+           </text>
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-teal-500/20 text-teal-400 rounded">Lanjutan</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">55 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Jaringan Seluler 4G/5G</h3>
+          <p class="text-sm text-gray-400 mb-4">Arsitektur jaringan seluler, teknologi LTE, 5G NR, dan implementasi dalam infrastruktur telekomunikasi.</p><a href="https://www.qualcomm.com/5g/what-is-5g" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div><!-- Material 6 -->
+        <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+         <div class="h-40 bg-gradient-to-br from-amber-600/20 to-yellow-600/20 p-6 flex items-center justify-center">
+          <svg class="w-20 h-20 text-amber-400 group-hover:scale-110 transition-transform" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="3" fill="none" /> <circle cx="25" cy="30" r="6" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="75" cy="30" r="6" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="25" cy="70" r="6" stroke="currentColor" stroke-width="2" fill="none" /> <circle cx="75" cy="70" r="6" stroke="currentColor" stroke-width="2" fill="none" /> <line x1="40" y1="45" x2="30" y2="35" stroke="currentColor" stroke-width="2" stroke-dasharray="3,3" /> <line x1="60" y1="45" x2="70" y2="35" stroke="currentColor" stroke-width="2" stroke-dasharray="3,3" /> <line x1="40" y1="55" x2="30" y2="65" stroke="currentColor" stroke-width="2" stroke-dasharray="3,3" /> <line x1="60" y1="55" x2="70" y2="65" stroke="currentColor" stroke-width="2" stroke-dasharray="3,3" /> <text x="50" y="85" text-anchor="middle" fill="currentColor" font-size="8" font-family="monospace">
+            MESH
+           </text>
+          </svg>
+         </div>
+         <div class="p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 text-xs font-semibold bg-amber-500/20 text-amber-400 rounded">Expert</span> <span class="px-2 py-1 text-xs font-semibold bg-gray-700 text-gray-300 rounded">50 Menit</span>
+          </div>
+          <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Mesh Network &amp; IoT</h3>
+          <p class="text-sm text-gray-400 mb-4">Topologi mesh, protokol Zigbee, LoRaWAN, dan implementasi IoT dalam smart building.</p><a href="https://www.lora-alliance.org/about-lorawan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-medium transition-colors"> Pelajari Materi 
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+           </svg></a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- PRAKTIKUM PAGE -->
+    <div id="page-praktikum" class="page-content hidden cyber-grid min-h-full">
+     <section class="py-12 px-4">
+      <div class="max-w-7xl mx-auto"><!-- Page Header -->
+       <div class="mb-12"><button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-green-400 hover:text-green-300 mb-6 transition-colors">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Kembali ke Beranda </button>
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <div>
+          <h1 class="font-orbitron text-3xl md:text-4xl font-bold text-white">Lab Praktikum</h1>
+          <p class="text-gray-400">Hands-on Network Laboratory</p>
+         </div>
+        </div>
+        <p class="text-gray-400 max-w-2xl">Praktikkan langsung keterampilan jaringan dengan simulasi dan panduan langkah demi langkah.</p>
+       </div><!-- Interactive Tools Section -->
+       <div class="mb-12">
+        <h2 class="font-orbitron text-2xl font-bold text-white mb-6 flex items-center gap-3"><span class="w-2 h-8 bg-gradient-to-b from-green-500 to-emerald-500 rounded-full"></span> Tools Interaktif</h2>
+        <div class="grid md:grid-cols-2 gap-6"><!-- IP Calculator -->
+         <div class="gradient-border rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center"><span class="text-2xl">🔢</span>
+           </div>
+           <div>
+            <h3 class="font-orbitron text-lg font-semibold text-white">IP Address Calculator</h3>
+            <p class="text-sm text-gray-400">Hitung subnet dan IP range</p>
+           </div>
+          </div>
+          <div class="space-y-4">
+           <div><label for="ip-input" class="block text-sm text-gray-400 mb-2">IP Address</label> <input type="text" id="ip-input" placeholder="192.168.1.0" class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+           </div>
+           <div><label for="subnet-select" class="block text-sm text-gray-400 mb-2">Subnet Mask</label> <select id="subnet-select" class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-700 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"> <option value="24">/24 (255.255.255.0) - 254 hosts</option> <option value="25">/25 (255.255.255.128) - 126 hosts</option> <option value="26">/26 (255.255.255.192) - 62 hosts</option> <option value="27">/27 (255.255.255.224) - 30 hosts</option> <option value="28">/28 (255.255.255.240) - 14 hosts</option> <option value="16">/16 (255.255.0.0) - 65,534 hosts</option> <option value="8">/8 (255.0.0.0) - 16,777,214 hosts</option> </select>
+           </div><button onclick="calculateIP()" class="w-full py-3 rounded-xl font-semibold text-black bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 transition-all"> Hitung Subnet </button>
+           <div id="ip-result" class="hidden p-4 rounded-xl bg-gray-800/50 border border-cyan-500/30">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+             <div>
+              <p class="text-gray-400">Network Address</p>
+              <p id="network-addr" class="text-cyan-400 font-mono font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">Broadcast Address</p>
+              <p id="broadcast-addr" class="text-cyan-400 font-mono font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">First Host</p>
+              <p id="first-host" class="text-green-400 font-mono font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">Last Host</p>
+              <p id="last-host" class="text-green-400 font-mono font-semibold">-</p>
+             </div>
+             <div class="col-span-2">
+              <p class="text-gray-400">Total Usable Hosts</p>
+              <p id="total-hosts" class="text-purple-400 font-mono font-semibold text-lg">-</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div><!-- MAC Address Lookup -->
+         <div class="gradient-border rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center"><span class="text-2xl">🔍</span>
+           </div>
+           <div>
+            <h3 class="font-orbitron text-lg font-semibold text-white">MAC Address Analyzer</h3>
+            <p class="text-sm text-gray-400">Identifikasi vendor dari MAC</p>
+           </div>
+          </div>
+          <div class="space-y-4">
+           <div><label for="mac-input" class="block text-sm text-gray-400 mb-2">MAC Address</label> <input type="text" id="mac-input" placeholder="00:1A:2B:3C:4D:5E" class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors font-mono">
+           </div><button onclick="analyzeMac()" class="w-full py-3 rounded-xl font-semibold text-black bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-300 hover:to-purple-400 transition-all"> Analisis MAC </button>
+           <div id="mac-result" class="hidden p-4 rounded-xl bg-gray-800/50 border border-purple-500/30">
+            <div class="space-y-3 text-sm">
+             <div>
+              <p class="text-gray-400">OUI (Vendor ID)</p>
+              <p id="mac-oui" class="text-purple-400 font-mono font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">Device ID</p>
+              <p id="mac-device" class="text-purple-400 font-mono font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">Kemungkinan Vendor</p>
+              <p id="mac-vendor" class="text-green-400 font-semibold">-</p>
+             </div>
+             <div>
+              <p class="text-gray-400">Tipe</p>
+              <p id="mac-type" class="text-cyan-400 font-semibold">-</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Lab Exercises Section -->
+       <div>
+        <h2 class="font-orbitron text-2xl font-bold text-white mb-6 flex items-center gap-3"><span class="w-2 h-8 bg-gradient-to-b from-green-500 to-emerald-500 rounded-full"></span> Modul Praktikum</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Lab 1 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-cyan-600/30 to-blue-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold">
+            Pemula
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">🔌</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 01</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Crimping Kabel UTP</h3>
+           <p class="text-sm text-gray-400 mb-4">Praktik membuat kabel straight dan crossover dengan standar T568A dan T568B.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 45 menit
+            </div><a href="https://youtu.be/PPU4poAZiHs" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div><!-- Lab 2 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-purple-600/30 to-pink-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-xs font-semibold">
+            Menengah
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">🖥️</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 02</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Konfigurasi IP Address</h3>
+           <p class="text-sm text-gray-400 mb-4">Setting IP static dan DHCP pada Windows dan Linux untuk koneksi LAN.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 30 menit
+            </div><a href="https://www.youtube.com/watch?v=5WfiTHiU4x8" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div><!-- Lab 3 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-green-600/30 to-emerald-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-xs font-semibold">
+            Menengah
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">📡</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 03</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Setup Mikrotik</h3>
+           <p class="text-sm text-gray-400 mb-4">Konfigurasi wireless router, SSID, security WPA2, dan channel selection.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 60 menit
+            </div><a href="https://youtu.be/ZxJ75PyH-fY?si=0bFns-iiRvZZ3BDa" target="_blank" rel="noopener noreferrer" class="text-green-400 hover:text-green-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div><!-- Lab 4 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-orange-600/30 to-red-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold">
+            Lanjutan
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">🔀</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 04</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">VLAN Configuration</h3>
+           <p class="text-sm text-gray-400 mb-4">Membuat dan mengkonfigurasi VLAN pada managed switch dengan Packet Tracer.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 90 menit
+            </div><a href="https://www.netacad.com/courses/packet-tracer" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div><!-- Lab 5 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-indigo-600/30 to-violet-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold">
+            Lanjutan
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">🛣️</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 05</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">
+Briker VoIp Configuration</h3>
+           <p class="text-sm text-gray-400 mb-4">
+Cara install & konfigurasi Briker VoIp untuk berkomunikasi secara lokal.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 75 menit
+            </div><a href="https://youtu.be/wgKdI1QGlYM?si=0CNuRWyqCLJxoSP7" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div><!-- Lab 6 -->
+         <div class="gradient-border rounded-2xl overflow-hidden card-hover group">
+          <div class="h-32 bg-gradient-to-br from-teal-600/30 to-cyan-600/30 p-4 relative overflow-hidden">
+           <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold">
+            Pemula
+           </div>
+           <div class="absolute bottom-4 left-4"><span class="text-4xl">🔧</span>
+           </div>
+           <div class="absolute bottom-4 right-4 text-right">
+            <p class="text-white font-orbitron font-bold">LAB 06</p>
+           </div>
+          </div>
+          <div class="p-6">
+           <h3 class="font-orbitron text-lg font-semibold text-white mb-2">Troubleshooting Network</h3>
+           <p class="text-sm text-gray-400 mb-4">Menggunakan tools ping, tracert, ipconfig, dan Wireshark untuk diagnosa masalah.</p>
+           <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+             <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" />
+             </svg> 40 menit
+            </div><a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-medium text-sm transition-colors"> Mulai Lab → </a>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer class="border-t border-gray-800 py-8 px-4" style="background: linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.8));">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+       <svg class="w-8 h-8" viewbox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#footer-gradient)" stroke-width="2" fill="none" /> <circle cx="24" cy="24" r="6" fill="#06b6d4" /> <defs>
+         <lineargradient id="footer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#06b6d4" />
+          <stop offset="100%" stop-color="#8b5cf6" />
+         </lineargradient>
+        </defs>
+       </svg><span id="footer-text" class="text-gray-400 text-sm">© 2024 TKJ Network Academy. Platform Edukasi Jaringan.</span>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-gray-500"><span>Dibuat untuk siswa TKJ 🎓</span>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      site_title: 'TKJ Network Academy',
+      hero_tagline: 'Pelajari jaringan kabel dan nirkabel dengan materi lengkap, tutorial interaktif, dan praktikum virtual untuk siswa TKJ.',
+      footer_text: '© 2024 TKJ Network Academy. Platform Edukasi Jaringan.',
+      background_color: '#0a0f1a',
+      surface_color: '#111827',
+      text_color: '#e2e8f0',
+      primary_accent: '#06b6d4',
+      secondary_accent: '#8b5cf6'
+    };
+    
+    let currentPage = 'home';
+    
+    // Navigation
+    function navigateTo(page) {
+      // Hide all pages
+      document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+      
+      // Show selected page
+      const targetPage = document.getElementById('page-' + page);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+      }
+      
+      // Update nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active', 'text-cyan-400');
+        link.classList.add('text-gray-400');
+      });
+      
+      const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+      if (activeLink) {
+        activeLink.classList.add('active', 'text-cyan-400');
+        activeLink.classList.remove('text-gray-400');
+      }
+      
+      // Update mobile menu
+      document.querySelectorAll('#mobile-menu button').forEach(btn => {
+        btn.classList.remove('text-cyan-400', 'bg-cyan-500/10');
+        btn.classList.add('text-gray-400');
+      });
+      
+      const activeMobileBtn = document.querySelector(`#mobile-menu button[data-page="${page}"]`);
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.add('text-cyan-400', 'bg-cyan-500/10');
+        activeMobileBtn.classList.remove('text-gray-400');
+      }
+      
+      // Close mobile menu
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon').classList.remove('hidden');
+      document.getElementById('close-icon').classList.add('hidden');
+      
+      // Scroll to top
+      document.getElementById('app').scrollTo(0, 0);
+      
+      currentPage = page;
+    }
+    
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      
+      menu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+    
+    // IP Calculator
+    function calculateIP() {
+      const ipInput = document.getElementById('ip-input').value.trim();
+      const subnetSelect = document.getElementById('subnet-select');
+      const cidr = parseInt(subnetSelect.value);
+      
+      // Validate IP
+      const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
+      if (!ipPattern.test(ipInput)) {
+        return;
+      }
+      
+      const octets = ipInput.split('.').map(Number);
+      if (octets.some(o => o < 0 || o > 255)) {
+        return;
+      }
+      
+      // Calculate
+      const totalBits = 32;
+      const hostBits = totalBits - cidr;
+      const totalHosts = Math.pow(2, hostBits);
+      const usableHosts = totalHosts - 2;
+      
+      // Convert IP to binary
+      let ipBinary = octets.map(o => o.toString(2).padStart(8, '0')).join('');
+      
+      // Get network address
+      let networkBinary = ipBinary.substring(0, cidr).padEnd(32, '0');
+      let networkOctets = [];
+      for (let i = 0; i < 32; i += 8) {
+        networkOctets.push(parseInt(networkBinary.substring(i, i + 8), 2));
+      }
+      
+      // Get broadcast address
+      let broadcastBinary = ipBinary.substring(0, cidr).padEnd(32, '1');
+      let broadcastOctets = [];
+      for (let i = 0; i < 32; i += 8) {
+        broadcastOctets.push(parseInt(broadcastBinary.substring(i, i + 8), 2));
+      }
+      
+      // First and last host
+      let firstHostOctets = [...networkOctets];
+      firstHostOctets[3] += 1;
+      
+      let lastHostOctets = [...broadcastOctets];
+      lastHostOctets[3] -= 1;
+      
+      // Display results
+      document.getElementById('network-addr').textContent = networkOctets.join('.');
+      document.getElementById('broadcast-addr').textContent = broadcastOctets.join('.');
+      document.getElementById('first-host').textContent = firstHostOctets.join('.');
+      document.getElementById('last-host').textContent = lastHostOctets.join('.');
+      document.getElementById('total-hosts').textContent = usableHosts.toLocaleString();
+      
+      document.getElementById('ip-result').classList.remove('hidden');
+    }
+    
+    // MAC Address Analyzer
+    function analyzeMac() {
+      const macInput = document.getElementById('mac-input').value.trim().toUpperCase();
+      
+      // Clean and validate MAC
+      const cleanMac = macInput.replace(/[^A-F0-9]/g, '');
+      if (cleanMac.length !== 12) {
+        return;
+      }
+      
+      const oui = cleanMac.substring(0, 6);
+      const deviceId = cleanMac.substring(6, 12);
+      
+      // Format for display
+      const formattedOui = oui.match(/.{2}/g).join(':');
+      const formattedDevice = deviceId.match(/.{2}/g).join(':');
+      
+      // Simple vendor lookup (sample data)
+      const vendors = {
+        '00:1A:2B': 'Cisco Systems',
+        '00:50:56': 'VMware',
+        'DC:A6:32': 'Raspberry Pi',
+        '00:1B:63': 'Apple',
+        '00:25:00': 'Apple',
+        '3C:5A:B4': 'Google',
+        '00:15:5D': 'Microsoft Hyper-V',
+        'B8:27:EB': 'Raspberry Pi',
+        '00:0C:29': 'VMware',
+        'FC:EC:DA': 'Ubiquiti Networks',
+        '00:1F:3F': 'AVM (Fritz!Box)',
+        '00:1E:58': 'TP-Link',
+        '60:38:E0': 'Belkin',
+        '00:24:B2': 'Netgear'
+      };
+      
+      let vendor = 'Unknown Vendor';
+      for (const [prefix, name] of Object.entries(vendors)) {
+        if (formattedOui.startsWith(prefix.replace(/:/g, '').substring(0, 6).toUpperCase().match(/.{2}/g).join(':'))) {
+          vendor = name;
+          break;
+        }
+      }
+      
+      // Check if locally administered
+      const firstByte = parseInt(oui.substring(0, 2), 16);
+      const isLocal = (firstByte & 0x02) !== 0;
+      const isMulticast = (firstByte & 0x01) !== 0;
+      
+      let macType = 'Unicast Global (UAA)';
+      if (isLocal && isMulticast) {
+        macType = 'Multicast Local';
+      } else if (isLocal) {
+        macType = 'Unicast Local (LAA)';
+      } else if (isMulticast) {
+        macType = 'Multicast Global';
+      }
+      
+      // Display results
+      document.getElementById('mac-oui').textContent = formattedOui;
+      document.getElementById('mac-device').textContent = formattedDevice;
+      document.getElementById('mac-vendor').textContent = vendor;
+      document.getElementById('mac-type').textContent = macType;
+      
+      document.getElementById('mac-result').classList.remove('hidden');
+    }
+    
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+      }
+    }
+    
+    // Element SDK Integration
+    async function onConfigChange(config) {
+      const siteTitle = document.getElementById('site-title');
+      if (siteTitle) {
+        siteTitle.textContent = config.site_title || defaultConfig.site_title;
+      }
+      
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) {
+        heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      }
+      
+      const footerText = document.getElementById('footer-text');
+      if (footerText) {
+        footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      }
+      
+      // Apply colors
+      document.documentElement.style.setProperty('--bg-dark', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--accent-primary', config.primary_accent || defaultConfig.primary_accent);
+      document.documentElement.style.setProperty('--accent-secondary', config.secondary_accent || defaultConfig.secondary_accent);
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_accent || defaultConfig.primary_accent,
+            set: (value) => {
+              config.primary_accent = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_accent: value });
+            }
+          },
+          {
+            get: () => config.secondary_accent || defaultConfig.secondary_accent,
+            set: (value) => {
+              config.secondary_accent = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_accent: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+    
+    // Initialize
+    createParticles();
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd218ab109ce783',t:'MTc2ODI3Nzk3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
